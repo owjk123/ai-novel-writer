@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI小说生成器 - Grok 4.3</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📖 AI小说生成器</h1>
+            <p class="subtitle">基于 Grok 4.3 智能创作</p>
+        </header>
+
+        <!-- API设置面板 -->
+        <div class="settings-panel" id="settingsPanel">
+            <div class="settings-header">
+                <h3>⚙️ API 设置</h3>
+                <button class="btn-close" onclick="toggleSettings()">×</button>
+            </div>
+            <div class="settings-content">
+                <div class="form-group">
+                    <label for="apiKey">API Key</label>
+                    <input type="password" id="apiKey" placeholder="输入你的 API Key">
+                    <small>你的 API Key 将仅保存在本地浏览器中</small>
+                </div>
+                <div class="form-group">
+                    <label for="baseUrl">API 地址</label>
+                    <input type="text" id="baseUrl" value="https://api.apiyi.com/v1" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="model">模型</label>
+                    <input type="text" id="model" value="grok-4.3" placeholder="grok-4.3">
+                </div>
+                <button class="btn btn-primary" onclick="saveSettings()">保存设置</button>
+                <button class="btn btn-secondary" onclick="toggleSettings()">关闭</button>
+            </div>
+        </div>
+
+        <!-- 主设置区域 -->
+        <div class="main-settings">
+            <button class="btn-settings" onclick="toggleSettings()">⚙️ API设置</button>
+            <span class="status-indicator" id="statusIndicator">⚪ 未连接</span>
+        </div>
+
+        <!-- 创作面板 -->
+        <div class="创作面板">
+            <!-- 左侧：创作设置 -->
+            <div class="left-panel">
+                <div class="section">
+                    <h3>📚 小说类型</h3>
+                    <select id="novelType">
+                        <option value="玄幻">玄幻奇幻</option>
+                        <option value="都市">都市言情</option>
+                        <option value="仙侠">仙侠修真</option>
+                        <option value="穿越">穿越重生</option>
+                        <option value="悬疑">悬疑推理</option>
+                        <option value="科幻">科幻未来</option>
+                        <option value="历史">历史军事</option>
+                        <option value="游戏">游戏竞技</option>
+                    </select>
+                </div>
+
+                <div class="section">
+                    <h3>🎯 创作要求</h3>
+                    <textarea id="requirements" placeholder="描述你的小说创作要求，如：
+- 主角设定（姓名、性格、背景）
+- 世界观设定
+- 故事背景
+- 希望的情节走向
+- 特殊要求"></textarea>
+                </div>
+
+                <div class="section">
+                    <h3>📝 生成章节数</h3>
+                    <div class="chapter-count">
+                        <button class="btn-count" onclick="setChapterCount(3)">3章</button>
+                        <button class="btn-count active" onclick="setChapterCount(5)">5章</button>
+                        <button class="btn-count" onclick="setChapterCount(10)">10章</button>
+                        <button class="btn-count" onclick="setChapterCount(20)">20章</button>
+                    </div>
+                    <input type="hidden" id="chapterCount" value="5">
+                </div>
+
+                <button class="btn btn-generate" onclick="generateNovel()">
+                    🚀 开始生成小说
+                </button>
+            </div>
+
+            <!-- 右侧：生成结果 -->
+            <div class="right-panel">
+                <div class="section">
+                    <div class="result-header">
+                        <h3>📖 生成结果</h3>
+                        <div class="result-actions">
+                            <button class="btn btn-small" onclick="copyContent()">📋 复制</button>
+                            <button class="btn btn-small" onclick="downloadContent()">💾 下载</button>
+                            <button class="btn btn-small" onclick="clearContent()">🗑️ 清空</button>
+                        </div>
+                    </div>
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="result-content" id="resultContent">
+                        <p class="placeholder">在这里生成你的小说内容...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 章节管理 -->
+        <div class="chapters-section" id="chaptersSection" style="display: none;">
+            <h3>📑 章节列表</h3>
+            <div class="chapters-list" id="chaptersList"></div>
+        </div>
+    </div>
+
+    <!-- 加载指示器 -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p id="loadingText">正在生成中...</p>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
